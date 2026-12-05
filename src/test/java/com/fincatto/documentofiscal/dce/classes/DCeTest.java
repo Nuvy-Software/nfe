@@ -2,8 +2,8 @@ package com.fincatto.documentofiscal.dce.classes;
 
 import com.fincatto.documentofiscal.dce.FabricaDeObjetosFakeDCe;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeTest {
 
@@ -12,13 +12,13 @@ public class DCeTest {
         final DCe dce = FabricaDeObjetosFakeDCe.getDCeCompleta();
         final String xml = dce.toString();
 
-        Assert.assertTrue(xml.contains("<DCe xmlns=\"http://www.portalfiscal.inf.br/dce\">"));
-        Assert.assertTrue(xml.contains("Id=\"DCe41250112345678000195990010000000011000123456\""));
-        Assert.assertTrue(xml.contains("versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("<mod>99</mod>"));
-        Assert.assertTrue(xml.contains("<CNPJ>12345678000195</CNPJ>"));
-        Assert.assertTrue(xml.contains("<xObs1>"));
-        Assert.assertTrue(xml.contains("<xObs2>"));
+        Assertions.assertTrue(xml.contains("<DCe xmlns=\"http://www.portalfiscal.inf.br/dce\">"));
+        Assertions.assertTrue(xml.contains("Id=\"DCe41250112345678000195990010000000011000123456\""));
+        Assertions.assertTrue(xml.contains("versao=\"1.00\""));
+        Assertions.assertTrue(xml.contains("<mod>99</mod>"));
+        Assertions.assertTrue(xml.contains("<CNPJ>12345678000195</CNPJ>"));
+        Assertions.assertTrue(xml.contains("<xObs1>"));
+        Assertions.assertTrue(xml.contains("<xObs2>"));
     }
 
     @Test
@@ -36,7 +36,7 @@ public class DCeTest {
                         + "</infDCeSupl>"
                         + signatureStub()
                         + "</DCe>");
-        Assert.assertTrue(DCeXMLValidador.validaDCe(xml));
+        Assertions.assertTrue(DCeXMLValidador.validaDCe(xml));
     }
 
     private static String signatureStub() {

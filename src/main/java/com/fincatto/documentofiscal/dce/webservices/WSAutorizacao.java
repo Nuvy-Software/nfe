@@ -8,10 +8,6 @@ import com.fincatto.documentofiscal.dce.classes.envio.DCeEnvioRetorno;
 import com.fincatto.documentofiscal.dce.classes.envio.DCeEnvioRetornoDados;
 import com.fincatto.documentofiscal.utils.DFAssinaturaDigital;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -26,14 +22,12 @@ import java.util.zip.GZIPOutputStream;
  */
 class WSAutorizacao implements DFLog {
 
-    private static final String DADOS_MSG_ZIP_LOCAL = "dceDadosMsgZip";
-
     private final DCeConfig config;
     private final DCeWSClient client;
 
-    WSAutorizacao(final DCeConfig config) {
+    WSAutorizacao(final DCeConfig config, final DCeWSClient client) {
         this.config = config;
-        this.client = new DCeWSClient(config);
+        this.client = client;
     }
 
     DCeEnvioRetornoDados envia(final DCe dce) throws Exception {
@@ -53,17 +47,10 @@ class WSAutorizacao implements DFLog {
 
         final String conteudoCompactado = compactarGZipBase64(xmlAssinado);
 
-        // Envelope da variante compactada: <dceDadosMsgZip>BASE64_GZIP</dceDadosMsgZip>
-        final OMFactory factory = OMAbstractFactory.getOMFactory();
-        final OMNamespace ns = factory.createOMNamespace(
-                DCeEndpoint.AUTORIZACAO.getWsdlNamespace(), "dce");
-        final OMElement dadosMsgZip = factory.createOMElement(DADOS_MSG_ZIP_LOCAL, ns);
-        dadosMsgZip.setText(conteudoCompactado);
-
-        final OMElement resposta = this.client.sendReceive(DCeEndpoint.AUTORIZACAO, dadosMsgZip);
-        this.getLogger().debug(resposta.toString());
+        final String resposta = this.client.sendReceiveZip(DCeEndpoint.AUTORIZACAO, conteudoCompactado);
+        this.getLogger().debug(resposta);
         final DCeEnvioRetorno retorno = this.config.getPersister().read(
-                DCeEnvioRetorno.class, resposta.toString());
+                DCeEnvioRetorno.class, resposta);
         return new DCeEnvioRetornoDados(retorno, dceAssinada);
     }
 

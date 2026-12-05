@@ -2,26 +2,26 @@ package com.fincatto.documentofiscal.dce.classes.evento;
 
 import com.fincatto.documentofiscal.dce.FabricaDeObjetosFakeDCe;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeEventoTest {
 
     @Test
     public void deveSerializarEventoCompleto() {
         final String xml = FabricaDeObjetosFakeDCe.getEvento().toString();
-        Assert.assertTrue(xml.contains("<eventoDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
+        Assertions.assertTrue(xml.contains("<eventoDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
                 || xml.contains("<eventoDCe xmlns=\"http://www.portalfiscal.inf.br/dce\" versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("<infEvento Id=\"ID110111"));
-        Assert.assertTrue(xml.contains("<cOrgao>41</cOrgao>"));
-        Assert.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
-        Assert.assertTrue(xml.contains("<tpEmit>2</tpEmit>"));
-        Assert.assertTrue(xml.contains("<CNPJAutor>12345678000195</CNPJAutor>"));
-        Assert.assertTrue(xml.contains("<tpEvento>110111</tpEvento>"));
-        Assert.assertTrue(xml.contains("<nSeqEvento>1</nSeqEvento>"));
-        Assert.assertTrue(xml.contains("<detEvento versaoEvento=\"1.00\">"));
-        Assert.assertTrue(xml.contains("<evCancDCe>"));
+        Assertions.assertTrue(xml.contains("versao=\"1.00\""));
+        Assertions.assertTrue(xml.contains("<infEvento Id=\"ID110111"));
+        Assertions.assertTrue(xml.contains("<cOrgao>41</cOrgao>"));
+        Assertions.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
+        Assertions.assertTrue(xml.contains("<tpEmit>2</tpEmit>"));
+        Assertions.assertTrue(xml.contains("<CNPJAutor>12345678000195</CNPJAutor>"));
+        Assertions.assertTrue(xml.contains("<tpEvento>110111</tpEvento>"));
+        Assertions.assertTrue(xml.contains("<nSeqEvento>1</nSeqEvento>"));
+        Assertions.assertTrue(xml.contains("<detEvento versaoEvento=\"1.00\">"));
+        Assertions.assertTrue(xml.contains("<evCancDCe>"));
     }
 
     @Test
@@ -46,7 +46,7 @@ public class DCeEventoTest {
                         + "<SignatureValue>c2lnbmF0dXJl</SignatureValue>"
                         + "<KeyInfo><X509Data><X509Certificate>Y2VydA==</X509Certificate></X509Data></KeyInfo>"
                         + "</Signature></eventoDCe>");
-        Assert.assertTrue(DCeXMLValidador.validaEventoDCe(xml));
+        Assertions.assertTrue(DCeXMLValidador.validaEventoDCe(xml));
     }
 
     /**
@@ -61,6 +61,6 @@ public class DCeEventoTest {
     public void deveAceitarChaveDeAcessoAlfanumericaNoEvento() {
         final DCeInfoEvento info = new DCeInfoEvento();
         info.setChaveAcesso("412501AB12CD34EF5602990010000000011201234564");
-        Assert.assertEquals("412501AB12CD34EF5602990010000000011201234564", info.getChaveAcesso());
+        Assertions.assertEquals("412501AB12CD34EF5602990010000000011201234564", info.getChaveAcesso());
     }
 }

@@ -2,8 +2,8 @@ package com.fincatto.documentofiscal.dce.classes.consulta;
 
 import com.fincatto.documentofiscal.DFAmbiente;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeConsultaSituacaoTest {
 
@@ -14,14 +14,14 @@ public class DCeConsultaSituacaoTest {
         consulta.setChaveAcesso("41250112345678000195990010000000011000123456");
         final String xml = consulta.toString();
 
-        Assert.assertTrue(xml.contains("<consSitDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
+        Assertions.assertTrue(xml.contains("<consSitDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
                 || xml.contains("<consSitDCe xmlns=\"http://www.portalfiscal.inf.br/dce\" versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
-        Assert.assertTrue(xml.contains("<xServ>CONSULTAR</xServ>"));
-        Assert.assertTrue(xml.contains("<chDCe>41250112345678000195990010000000011000123456</chDCe>"));
+        Assertions.assertTrue(xml.contains("versao=\"1.00\""));
+        Assertions.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
+        Assertions.assertTrue(xml.contains("<xServ>CONSULTAR</xServ>"));
+        Assertions.assertTrue(xml.contains("<chDCe>41250112345678000195990010000000011000123456</chDCe>"));
 
-        Assert.assertTrue(DCeXMLValidador.validaConsultaSituacaoDCe(xml));
+        Assertions.assertTrue(DCeXMLValidador.validaConsultaSituacaoDCe(xml));
     }
 
     /**
@@ -38,8 +38,8 @@ public class DCeConsultaSituacaoTest {
         consulta.setAmbiente(DFAmbiente.HOMOLOGACAO);
         consulta.setChaveAcesso("412501AB12CD34EF5602990010000000011201234564");
 
-        Assert.assertEquals("412501AB12CD34EF5602990010000000011201234564", consulta.getChaveAcesso());
-        Assert.assertTrue(consulta.toString()
+        Assertions.assertEquals("412501AB12CD34EF5602990010000000011201234564", consulta.getChaveAcesso());
+        Assertions.assertTrue(consulta.toString()
                 .contains("<chDCe>412501AB12CD34EF5602990010000000011201234564</chDCe>"));
     }
 }

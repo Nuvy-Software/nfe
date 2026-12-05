@@ -24,9 +24,9 @@ class WSCancelamento implements DFLog {
     private final DCeConfig config;
     private final WSRecepcaoEvento recepcaoEvento;
 
-    WSCancelamento(final DCeConfig config) {
+    WSCancelamento(final DCeConfig config, final WSRecepcaoEvento recepcaoEvento) {
         this.config = config;
-        this.recepcaoEvento = new WSRecepcaoEvento(config);
+        this.recepcaoEvento = recepcaoEvento;
     }
 
     DCeEventoRetorno cancela(final DCeCancelamentoParametros params) throws Exception {

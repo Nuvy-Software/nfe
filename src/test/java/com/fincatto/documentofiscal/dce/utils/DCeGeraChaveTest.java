@@ -2,8 +2,8 @@ package com.fincatto.documentofiscal.dce.utils;
 
 import com.fincatto.documentofiscal.dce.FabricaDeObjetosFakeDCe;
 import com.fincatto.documentofiscal.dce.classes.DCe;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeGeraChaveTest {
 
@@ -16,25 +16,27 @@ public class DCeGeraChaveTest {
         final DCe dce = FabricaDeObjetosFakeDCe.getDCeCompleta();
         final Integer dv = new DCeGeraChave(dce).calcularDigitoVerificador(
                 "5206043300991100250655012000000780026730161");
-        Assert.assertEquals(Integer.valueOf(5), dv);
+        Assertions.assertEquals(Integer.valueOf(5), dv);
     }
 
     @Test
     public void deveGerarChaveCom44DigitosTerminadaEmDVValido() {
         final DCe dce = FabricaDeObjetosFakeDCe.getDCeCompleta();
         final String chave = new DCeGeraChave(dce).getChaveAcesso();
-        Assert.assertEquals(44, chave.length());
+        Assertions.assertEquals(44, chave.length());
         // DV recalculado deve bater com o ultimo digito
         final String semDV = chave.substring(0, 43);
         final int dvAtual = Integer.parseInt(chave.substring(43, 44));
-        Assert.assertEquals(Integer.valueOf(dvAtual),
+        Assertions.assertEquals(Integer.valueOf(dvAtual),
                 new DCeGeraChave(dce).calcularDigitoVerificador(semDV));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void naoDeveCalcularDVComTamanhoIncorreto() {
-        new DCeGeraChave(FabricaDeObjetosFakeDCe.getDCeCompleta())
-                .calcularDigitoVerificador("123");
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            new DCeGeraChave(FabricaDeObjetosFakeDCe.getDCeCompleta())
+                    .calcularDigitoVerificador("123");
+        });
     }
 
     /**
@@ -50,11 +52,11 @@ public class DCeGeraChaveTest {
         final DCeGeraChave geraChave = new DCeGeraChave(dce);
         final String chave = geraChave.getChaveAcesso();
 
-        Assert.assertEquals(44, chave.length());
-        Assert.assertTrue("chave deve conter o CNPJ alfanumerico do emitente",
-                chave.contains("AB12CD34EF5602"));
+        Assertions.assertEquals(44, chave.length());
+        Assertions.assertTrue(chave.contains("AB12CD34EF5602"),
+                "chave deve conter o CNPJ alfanumerico do emitente");
         // o DV calculado pela geracao deve bater com o ultimo digito da propria chave
-        Assert.assertEquals(chave.substring(43, 44), String.valueOf(geraChave.getDV()));
+        Assertions.assertEquals(chave.substring(43, 44), String.valueOf(geraChave.getDV()));
     }
 
     @Test
@@ -63,13 +65,13 @@ public class DCeGeraChaveTest {
         // nDC(9)=000000001 | tpEmis(1)=1 | tpEmit(1)=2 | nSiteAutoriz(1)=0 | cDC(6)=123456
         final String semDV = "41" + "2501" + "AB12CD34EF5602" + "99" + "001" + "000000001"
                 + "1" + "2" + "0" + "123456";
-        Assert.assertEquals(43, semDV.length());
+        Assertions.assertEquals(43, semDV.length());
 
         final Integer dv = new DCeGeraChave(FabricaDeObjetosFakeDCe.getDCeCompleta())
                 .calcularDigitoVerificador(semDV);
 
-        Assert.assertNotNull(dv);
-        Assert.assertTrue("DV deve estar entre 0 e 9", dv >= 0 && dv <= 9);
+        Assertions.assertNotNull(dv);
+        Assertions.assertTrue(dv >= 0 && dv <= 9, "DV deve estar entre 0 e 9");
     }
 
     @Test
@@ -80,9 +82,9 @@ public class DCeGeraChaveTest {
         final String chave = new DCeGeraChave(dce).preencher();
 
         // getIdentificador() devolve a chave prefixada por "DCe"; getChaveAcesso() remove o prefixo
-        Assert.assertEquals(chave, dce.getInfo().getChaveAcesso());
-        Assert.assertEquals("DCe" + chave, dce.getInfo().getIdentificador());
-        Assert.assertEquals(chave.substring(43, 44),
+        Assertions.assertEquals(chave, dce.getInfo().getChaveAcesso());
+        Assertions.assertEquals("DCe" + chave, dce.getInfo().getIdentificador());
+        Assertions.assertEquals(chave.substring(43, 44),
                 dce.getInfo().getIdentificacao().getDigitoVerificador());
     }
 }

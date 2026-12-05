@@ -7,12 +7,14 @@ import com.fincatto.documentofiscal.dce.classes.envio.DCeEnvioRetornoDados;
 import com.fincatto.documentofiscal.dce.classes.evento.DCeEventoRetorno;
 import com.fincatto.documentofiscal.dce.classes.evento.cancelamento.DCeCancelamentoParametros;
 import com.fincatto.documentofiscal.dce.classes.statusservico.DCeConsultaStatusServicoRetorno;
+import com.fincatto.documentofiscal.utils.DFHttpClient;
 import com.fincatto.documentofiscal.utils.DFSocketFactory;
+import java.io.Closeable;
+import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.UnrecoverableKeyException;
-import org.apache.commons.httpclient.protocol.Protocol;
 
 /**
  * Fachada publica para os Web Services da DC-e (Declaracao de Conteudo Eletronica).
@@ -25,8 +27,9 @@ import org.apache.commons.httpclient.protocol.Protocol;
  * <p>Construa uma {@link DCeConfig} com seu certificado A1/A3 e ambiente
  * (Producao/Homologacao) e use os metodos abaixo.</p>
  */
-public class WSFacade {
+public class WSFacade implements Closeable {
 
+    private final DFHttpClient httpClient;
     private final WSStatusServico statusServico;
     private final WSAutorizacao autorizacao;
     private final WSConsultaProtocolo consultaProtocolo;
@@ -34,12 +37,18 @@ public class WSFacade {
 
     public WSFacade(final DCeConfig config)
             throws KeyManagementException, UnrecoverableKeyException, KeyStoreException, NoSuchAlgorithmException {
-        Protocol.registerProtocol("https", new Protocol("https", new DFSocketFactory(config), 443));
+        this.httpClient = new DFHttpClient(new DFSocketFactory(config).getSslContext(), config);
+        final DCeWSClient client = new DCeWSClient(config, this.httpClient);
 
-        this.statusServico = new WSStatusServico(config);
-        this.autorizacao = new WSAutorizacao(config);
-        this.consultaProtocolo = new WSConsultaProtocolo(config);
-        this.cancelamento = new WSCancelamento(config);
+        this.statusServico = new WSStatusServico(config, client);
+        this.autorizacao = new WSAutorizacao(config, client);
+        this.consultaProtocolo = new WSConsultaProtocolo(config, client);
+        this.cancelamento = new WSCancelamento(config, new WSRecepcaoEvento(config, client));
+    }
+
+    @Override
+    public void close() throws IOException {
+        this.httpClient.close();
     }
 
     /**

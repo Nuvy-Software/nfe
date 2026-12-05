@@ -6,7 +6,6 @@ import com.fincatto.documentofiscal.dce.DCeEndpoint;
 import com.fincatto.documentofiscal.dce.classes.consulta.DCeConsultaSituacao;
 import com.fincatto.documentofiscal.dce.classes.consulta.DCeConsultaSituacaoRetorno;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.apache.axiom.om.OMElement;
 
 /**
  * Cliente do WS DCeConsulta (consulta da situacao atual da DC-e por chave de acesso).
@@ -16,9 +15,9 @@ class WSConsultaProtocolo implements DFLog {
     private final DCeConfig config;
     private final DCeWSClient client;
 
-    WSConsultaProtocolo(final DCeConfig config) {
+    WSConsultaProtocolo(final DCeConfig config, final DCeWSClient client) {
         this.config = config;
-        this.client = new DCeWSClient(config);
+        this.client = client;
     }
 
     DCeConsultaSituacaoRetorno consulta(final String chaveAcesso) throws Exception {
@@ -30,8 +29,8 @@ class WSConsultaProtocolo implements DFLog {
         DCeXMLValidador.validaConsultaSituacaoDCe(xml);
         this.getLogger().debug(xml);
 
-        final OMElement resposta = this.client.sendReceive(DCeEndpoint.CONSULTA, xml);
-        this.getLogger().debug(resposta.toString());
-        return this.config.getPersister().read(DCeConsultaSituacaoRetorno.class, resposta.toString());
+        final String resposta = this.client.sendReceive(DCeEndpoint.CONSULTA, xml);
+        this.getLogger().debug(resposta);
+        return this.config.getPersister().read(DCeConsultaSituacaoRetorno.class, resposta);
     }
 }

@@ -5,6 +5,23 @@ Este changelog registra apenas as mudanças do fork Nuvy em relação ao
 upstream [`wmixvideo/nfe`](https://github.com/wmixvideo/nfe). Para
 histórico do upstream consulte as releases do projeto original.
 
+## [5.1.15-nuvy] - não publicada
+
+### Alterado
+- Merge do `upstream/master` (base 5.1.15-SNAPSHOT, 80 commits): transporte SOAP
+  passa de Axis2 para httpclient5 (`DFHttpClient`/`DFSoapEnvelope`), CNPJ
+  alfanumérico nas chaves, esquemas mais novos e testes em JUnit 6.
+- DC-e portada para o transporte novo: `dce.webservices.WSFacade` passa a ser
+  `Closeable` e deve ser fechado após o uso (cada instância mantém um pool de
+  conexões e uma thread de limpeza). As mensagens enviadas não mudam.
+- Testes da DC-e migrados para JUnit 5/6.
+- `jitpack.yml` passa a usar `openjdk21` (o JUnit 6 exige Java 17+); o código
+  continua compilado com `<release>11`.
+
+### Mantido do fork
+- Endereço da `SCAN` em `sefazvirtual.fazenda.gov.br`, `KeyManager` e DC-e em
+  `DFCadeiaCertificados`, publicação via JitPack (sem coveralls nem Maven Central).
+
 ## [5.0.71-nuvy] - 2026-11-17
 
 ### Corrigido

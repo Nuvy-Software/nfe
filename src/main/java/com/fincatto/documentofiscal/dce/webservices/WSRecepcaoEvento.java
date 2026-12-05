@@ -7,7 +7,6 @@ import com.fincatto.documentofiscal.dce.classes.evento.DCeEvento;
 import com.fincatto.documentofiscal.dce.classes.evento.DCeEventoRetorno;
 import com.fincatto.documentofiscal.utils.DFAssinaturaDigital;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.apache.axiom.om.OMElement;
 
 /**
  * Cliente generico do WS DCeRecepcaoEvento.
@@ -18,9 +17,9 @@ class WSRecepcaoEvento implements DFLog {
     private final DCeConfig config;
     private final DCeWSClient client;
 
-    WSRecepcaoEvento(final DCeConfig config) {
+    WSRecepcaoEvento(final DCeConfig config, final DCeWSClient client) {
         this.config = config;
-        this.client = new DCeWSClient(config);
+        this.client = client;
     }
 
     DCeEventoRetorno envia(final DCeEvento evento) throws Exception {
@@ -40,8 +39,8 @@ class WSRecepcaoEvento implements DFLog {
         DCeXMLValidador.validaEventoDCe(xmlAssinado);
         this.getLogger().debug(xmlAssinado);
 
-        final OMElement resposta = this.client.sendReceive(DCeEndpoint.RECEPCAO_EVENTO, xmlAssinado);
-        this.getLogger().debug(resposta.toString());
-        return this.config.getPersister().read(DCeEventoRetorno.class, resposta.toString());
+        final String resposta = this.client.sendReceive(DCeEndpoint.RECEPCAO_EVENTO, xmlAssinado);
+        this.getLogger().debug(resposta);
+        return this.config.getPersister().read(DCeEventoRetorno.class, resposta);
     }
 }

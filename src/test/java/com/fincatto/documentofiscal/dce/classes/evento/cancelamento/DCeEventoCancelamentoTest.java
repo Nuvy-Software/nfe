@@ -2,17 +2,17 @@ package com.fincatto.documentofiscal.dce.classes.evento.cancelamento;
 
 import com.fincatto.documentofiscal.dce.FabricaDeObjetosFakeDCe;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeEventoCancelamentoTest {
 
     @Test
     public void deveSerializarEventoCancelamento() {
         final String xml = FabricaDeObjetosFakeDCe.getEventoCancelamento().toString();
-        Assert.assertTrue(xml.contains("<descEvento>Cancelamento</descEvento>"));
-        Assert.assertTrue(xml.contains("<nProt>1412500000000010</nProt>"));
-        Assert.assertTrue(xml.contains("<xJust>Cancelamento por erro de digitacao no destinatario do envio</xJust>"));
+        Assertions.assertTrue(xml.contains("<descEvento>Cancelamento</descEvento>"));
+        Assertions.assertTrue(xml.contains("<nProt>1412500000000010</nProt>"));
+        Assertions.assertTrue(xml.contains("<xJust>Cancelamento por erro de digitacao no destinatario do envio</xJust>"));
     }
 
     @Test
@@ -23,16 +23,20 @@ public class DCeEventoCancelamentoTest {
                 + "<nProt>1412500000000010</nProt>"
                 + "<xJust>Cancelamento por erro de digitacao no destinatario do envio</xJust>"
                 + "</evCancDCe>";
-        Assert.assertTrue(DCeXMLValidador.validaEventoCancelamentoDCe(xml));
+        Assertions.assertTrue(DCeXMLValidador.validaEventoCancelamentoDCe(xml));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void naoDeveAceitarJustificativaCurta() {
-        new DCeEventoCancelamento().setJustificativa("curta");
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            new DCeEventoCancelamento().setJustificativa("curta");
+        });
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void naoDeveAceitarProtocoloInvalido() {
-        new DCeEventoCancelamento().setNumeroProtocolo("123");
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            new DCeEventoCancelamento().setNumeroProtocolo("123");
+        });
     }
 }

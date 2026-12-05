@@ -184,7 +184,6 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(DFAmbiente.class, new DFAmbienteTransformer());
     super.bind(LocalDate.class, new DFLocalDateTransformer());
     super.bind(LocalTime.class, new DFLocalTimeTransformer());
-    super.bind(ZonedDateTime.class, new DFDateTimeTransformer());
     super.bind(LocalDateTime.class, new DFLocalDateTimeTransformer());
     super.bind(YearMonth.class, new DFYearMonthTransformer());
     super.bind(ZonedDateTime.class, new DFZonedDateTimeTransformer());
@@ -384,6 +383,8 @@ public class DFRegistryMatcher extends RegistryMatcher {
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoProprietario.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoProprietarioTransformer());
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoServicoOS.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoServicoOSTransformer());
     super.bind(com.fincatto.documentofiscal.cte400.classes.CTipoComponenteGTVe.class, new com.fincatto.documentofiscal.cte400.transformers.CTipoComponenteGTVeTransformer());
+    super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoOperacaoGovernamental.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoOperacaoGovernamentalTransformer());
+    super.bind(com.fincatto.documentofiscal.cte400.classes.CTTipoEntidadeGovernamental.class, new com.fincatto.documentofiscal.cte400.transformers.CTTipoEntidadeGovernamentalTransformer());
 
     // MDF-e
     super.bind(MDFModalidadeTransporte.class, new MDFModalidadeTransporteTransformer());

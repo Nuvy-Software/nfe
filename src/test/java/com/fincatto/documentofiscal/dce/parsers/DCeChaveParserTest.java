@@ -4,8 +4,8 @@ import com.fincatto.documentofiscal.DFModelo;
 import com.fincatto.documentofiscal.DFUnidadeFederativa;
 import com.fincatto.documentofiscal.dce.classes.tipos.DCeTipoEmissao;
 import com.fincatto.documentofiscal.dce.classes.tipos.DCeTipoEmitente;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeChaveParserTest {
 
@@ -16,22 +16,24 @@ public class DCeChaveParserTest {
         // serie(3)=001 | nDC(9)=000000001 | tpEmis(1)=1 | tpEmit(1)=2
         // nSiteAutoriz(1)=0 | cDC(6)=123456 | DV(1)=4
         final DCeChaveParser parser = new DCeChaveParser("41250112345678000195990010000000011201234564");
-        Assert.assertEquals(DFUnidadeFederativa.PR, parser.getNFUnidadeFederativa());
-        Assert.assertEquals("2025-01", parser.getAnoMesEmissao().toString());
-        Assert.assertEquals("12345678000195", parser.getCnpjOuCpfEmitente());
-        Assert.assertEquals(DFModelo.DCE, parser.getModelo());
-        Assert.assertEquals("001", parser.getSerie());
-        Assert.assertEquals("000000001", parser.getNumero());
-        Assert.assertEquals(DCeTipoEmissao.NORMAL, parser.getTipoEmissao());
-        Assert.assertEquals(DCeTipoEmitente.EMISSOR_PROPRIO, parser.getTipoEmitente());
-        Assert.assertEquals("0", parser.getNumeroSiteAutorizador());
-        Assert.assertEquals("123456", parser.getCodigoNumerico());
-        Assert.assertEquals("4", parser.getDigitoVerificador());
+        Assertions.assertEquals(DFUnidadeFederativa.PR, parser.getNFUnidadeFederativa());
+        Assertions.assertEquals("2025-01", parser.getAnoMesEmissao().toString());
+        Assertions.assertEquals("12345678000195", parser.getCnpjOuCpfEmitente());
+        Assertions.assertEquals(DFModelo.DCE, parser.getModelo());
+        Assertions.assertEquals("001", parser.getSerie());
+        Assertions.assertEquals("000000001", parser.getNumero());
+        Assertions.assertEquals(DCeTipoEmissao.NORMAL, parser.getTipoEmissao());
+        Assertions.assertEquals(DCeTipoEmitente.EMISSOR_PROPRIO, parser.getTipoEmitente());
+        Assertions.assertEquals("0", parser.getNumeroSiteAutorizador());
+        Assertions.assertEquals("123456", parser.getCodigoNumerico());
+        Assertions.assertEquals("4", parser.getDigitoVerificador());
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void naoDeveAceitarTamanhoIncorreto() {
-        new DCeChaveParser("123");
+        Assertions.assertThrows(IllegalStateException.class, () -> {
+            new DCeChaveParser("123");
+        });
     }
 
     /**
@@ -42,16 +44,16 @@ public class DCeChaveParserTest {
     public void deveDecomporChaveComCnpjAlfanumerico() {
         // mesma chave do teste padrao, com o CNPJ substituido por AB12CD34EF5602
         final DCeChaveParser parser = new DCeChaveParser("412501AB12CD34EF5602990010000000011201234564");
-        Assert.assertEquals(DFUnidadeFederativa.PR, parser.getNFUnidadeFederativa());
-        Assert.assertEquals("2025-01", parser.getAnoMesEmissao().toString());
-        Assert.assertEquals("AB12CD34EF5602", parser.getCnpjOuCpfEmitente());
-        Assert.assertEquals(DFModelo.DCE, parser.getModelo());
-        Assert.assertEquals("001", parser.getSerie());
-        Assert.assertEquals("000000001", parser.getNumero());
-        Assert.assertEquals(DCeTipoEmissao.NORMAL, parser.getTipoEmissao());
-        Assert.assertEquals(DCeTipoEmitente.EMISSOR_PROPRIO, parser.getTipoEmitente());
-        Assert.assertEquals("0", parser.getNumeroSiteAutorizador());
-        Assert.assertEquals("123456", parser.getCodigoNumerico());
-        Assert.assertEquals("4", parser.getDigitoVerificador());
+        Assertions.assertEquals(DFUnidadeFederativa.PR, parser.getNFUnidadeFederativa());
+        Assertions.assertEquals("2025-01", parser.getAnoMesEmissao().toString());
+        Assertions.assertEquals("AB12CD34EF5602", parser.getCnpjOuCpfEmitente());
+        Assertions.assertEquals(DFModelo.DCE, parser.getModelo());
+        Assertions.assertEquals("001", parser.getSerie());
+        Assertions.assertEquals("000000001", parser.getNumero());
+        Assertions.assertEquals(DCeTipoEmissao.NORMAL, parser.getTipoEmissao());
+        Assertions.assertEquals(DCeTipoEmitente.EMISSOR_PROPRIO, parser.getTipoEmitente());
+        Assertions.assertEquals("0", parser.getNumeroSiteAutorizador());
+        Assertions.assertEquals("123456", parser.getCodigoNumerico());
+        Assertions.assertEquals("4", parser.getDigitoVerificador());
     }
 }

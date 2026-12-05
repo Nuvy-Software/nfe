@@ -3,8 +3,8 @@ package com.fincatto.documentofiscal.dce.classes.statusservico;
 import com.fincatto.documentofiscal.DFAmbiente;
 import com.fincatto.documentofiscal.DFUnidadeFederativa;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public class DCeConsultaStatusServicoTest {
 
@@ -15,13 +15,13 @@ public class DCeConsultaStatusServicoTest {
         consulta.setCodigoUF(DFUnidadeFederativa.PR);
         final String xml = consulta.toString();
 
-        Assert.assertTrue(xml.contains("<consStatServDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
+        Assertions.assertTrue(xml.contains("<consStatServDCe versao=\"1.00\" xmlns=\"http://www.portalfiscal.inf.br/dce\"")
                 || xml.contains("<consStatServDCe xmlns=\"http://www.portalfiscal.inf.br/dce\" versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("versao=\"1.00\""));
-        Assert.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
-        Assert.assertTrue(xml.contains("<cUF>41</cUF>"));
-        Assert.assertTrue(xml.contains("<xServ>STATUS</xServ>"));
+        Assertions.assertTrue(xml.contains("versao=\"1.00\""));
+        Assertions.assertTrue(xml.contains("<tpAmb>2</tpAmb>"));
+        Assertions.assertTrue(xml.contains("<cUF>41</cUF>"));
+        Assertions.assertTrue(xml.contains("<xServ>STATUS</xServ>"));
 
-        Assert.assertTrue(DCeXMLValidador.validaStatusServicoDCe(xml));
+        Assertions.assertTrue(DCeXMLValidador.validaStatusServicoDCe(xml));
     }
 }

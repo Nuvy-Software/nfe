@@ -5,8 +5,8 @@ import com.fincatto.documentofiscal.dce.DCeConfig;
 import com.fincatto.documentofiscal.dce.FabricaDeObjetosFakeDCe;
 import com.fincatto.documentofiscal.dce.classes.DCe;
 import com.fincatto.documentofiscal.dce.classes.tipos.DCeTipoEmissao;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.security.KeyStore;
 
@@ -27,10 +27,10 @@ public class DCeGeraQRCodeTest {
         final String chave = dce.getInfo().getChaveAcesso();
         final String url = new DCeGeraQRCode(dce, new DCeConfigTeste()).getQRCode();
 
-        Assert.assertTrue("URL deve conter a chave de acesso", url.contains("chDCe=" + chave));
-        Assert.assertTrue("chave deve preservar o CNPJ alfanumerico", url.contains("AB12CD34EF5602"));
-        Assert.assertTrue("URL deve conter o ambiente", url.contains("tpAmb=2"));
-        Assert.assertFalse("emissao normal nao deve assinar o QR-Code", url.contains("&sign="));
+        Assertions.assertTrue(url.contains("chDCe=" + chave), "URL deve conter a chave de acesso");
+        Assertions.assertTrue(url.contains("AB12CD34EF5602"), "chave deve preservar o CNPJ alfanumerico");
+        Assertions.assertTrue(url.contains("tpAmb=2"), "URL deve conter o ambiente");
+        Assertions.assertFalse(url.contains("&sign="), "emissao normal nao deve assinar o QR-Code");
     }
 
     /**

@@ -6,7 +6,6 @@ import com.fincatto.documentofiscal.dce.DCeEndpoint;
 import com.fincatto.documentofiscal.dce.classes.statusservico.DCeConsultaStatusServico;
 import com.fincatto.documentofiscal.dce.classes.statusservico.DCeConsultaStatusServicoRetorno;
 import com.fincatto.documentofiscal.dce.validadores.DCeXMLValidador;
-import org.apache.axiom.om.OMElement;
 
 /**
  * Cliente do WS DCeStatusServico.
@@ -16,9 +15,9 @@ class WSStatusServico implements DFLog {
     private final DCeConfig config;
     private final DCeWSClient client;
 
-    WSStatusServico(final DCeConfig config) {
+    WSStatusServico(final DCeConfig config, final DCeWSClient client) {
         this.config = config;
-        this.client = new DCeWSClient(config);
+        this.client = client;
     }
 
     DCeConsultaStatusServicoRetorno consultaStatus() throws Exception {
@@ -30,8 +29,8 @@ class WSStatusServico implements DFLog {
         DCeXMLValidador.validaStatusServicoDCe(xml);
         this.getLogger().debug(xml);
 
-        final OMElement resposta = this.client.sendReceive(DCeEndpoint.STATUS_SERVICO, xml);
-        this.getLogger().debug(resposta.toString());
-        return this.config.getPersister().read(DCeConsultaStatusServicoRetorno.class, resposta.toString());
+        final String resposta = this.client.sendReceive(DCeEndpoint.STATUS_SERVICO, xml);
+        this.getLogger().debug(resposta);
+        return this.config.getPersister().read(DCeConsultaStatusServicoRetorno.class, resposta);
     }
 }
