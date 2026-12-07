@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.github.Nuvy-Software</groupId>
     <artifactId>nfe</artifactId>
-    <version>5.1.16-nuvy</version>
+    <version>5.1.17-nuvy-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>nfe</name>
     <description>Fork Nuvy da biblioteca de comunicacao de nota fiscal eletronica brasileira, com suporte a DC-e e releases independentes via JitPack</description>
