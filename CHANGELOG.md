@@ -5,7 +5,7 @@ Este changelog registra apenas as mudanças do fork Nuvy em relação ao
 upstream [`wmixvideo/nfe`](https://github.com/wmixvideo/nfe). Para
 histórico do upstream consulte as releases do projeto original.
 
-## [5.1.15-nuvy] - não publicada
+## [5.1.15-nuvy] - 2026-12-07
 
 ### Alterado
 - Merge do `upstream/master` (base 5.1.15-SNAPSHOT, 80 commits): transporte SOAP
