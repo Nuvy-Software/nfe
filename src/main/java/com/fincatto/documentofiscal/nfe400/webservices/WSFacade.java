@@ -103,6 +103,15 @@ public class WSFacade implements Closeable {
         this.httpClient = new DFHttpClient(new DFSocketFactory(config).getSslContext(), config);
     }
 
+    /**
+     * Extensao Nuvy: usa um cliente HTTP ja criado (por exemplo, em testes que apontam para um servidor simulado).
+     * O {@link #close()} desta fachada fecha o cliente recebido.
+     */
+    public WSFacade(final NFeConfig config, final DFHttpClient httpClient) {
+        this.config = config;
+        this.httpClient = httpClient;
+    }
+
     @Override
     public void close() throws IOException {
         if(this.httpClient != null){

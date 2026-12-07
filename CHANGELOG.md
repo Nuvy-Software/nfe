@@ -5,6 +5,13 @@ Este changelog registra apenas as mudanças do fork Nuvy em relação ao
 upstream [`wmixvideo/nfe`](https://github.com/wmixvideo/nfe). Para
 histórico do upstream consulte as releases do projeto original.
 
+## [5.1.16-nuvy] - 2026-12-07
+
+### Adicionado
+- Construtor `WSFacade(NFeConfig, DFHttpClient)` na NF-e 4.00, para injetar um
+  cliente HTTP já criado (ex.: testes com servidor simulado). Só adição: o
+  construtor original não muda.
+
 ## [5.1.15-nuvy] - 2026-12-07
 
 ### Alterado
